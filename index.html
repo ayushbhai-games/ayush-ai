@@ -58,11 +58,11 @@ const imgBtn = document.getElementById("imgBtn");
 let apiKey = localStorage.getItem("ayush_gemini_key") || "";
 
 keyBtn.addEventListener("click", function() {
-  let k = prompt("Apni Google Gemini API Key yahan paste karo:", apiKey);
+  let k = prompt("Apni Google Gemini API Key yahan paste karo (ya khali chhod do):", apiKey);
   if (k !== null) {
     apiKey = k.trim();
     localStorage.setItem("ayush_gemini_key", apiKey);
-    alert("API Key successfully save ho gayi!");
+    alert("Setting Save ho gayi!");
   }
 });
 
@@ -120,6 +120,14 @@ function setBotReply(box, text) {
   speak(text);
 }
 
+async function askBackupAI(q, sys) {
+  let fullPrompt = sys + q;
+  let url = "https://pollinations.ai" + encodeURIComponent(fullPrompt) + "?model=openai&seed=" + Math.floor(Math.random() * 9999);
+  let res = await fetch(url);
+  if (!res.ok) throw new Error("Backup busy");
+  return await res.text();
+}
+
 async function handleSend() {
   let q = inp.value.trim();
   if (!q) return;
@@ -127,7 +135,6 @@ async function handleSend() {
   addUserMsg(q);
   inp.value = "";
 
-  // Check if user wants Image Generation
   let lower = q.toLowerCase();
   if (lower.startsWith("image:") || lower.startsWith("photo:") || lower.startsWith("draw:")) {
     let promptText = q.split(":").slice(1).join(":").trim() || "futuristic sci-fi city";
@@ -142,56 +149,44 @@ async function handleSend() {
       speak("Yeh rahi tumhari photo");
     };
     img.onerror = function() {
-      setBotReply(box, "Photo load hone mein network error aaya, dobara try karo!");
+      setBotReply(box, "Photo load nahi ho payi, internet connection check karke dobara try karo!");
     };
     img.src = imgUrl;
     return;
   }
 
-  // Check API Key
-  if (!apiKey) {
-    let box = addTyping();
-    setTimeout(function() {
-      if (lower.includes("kisne") || lower.includes("banaya") || lower.includes("creator") || lower.includes("owner")) {
-        setBotReply(box, "Mujhe Ayush Pandey (Ayush Bhai) ne banaya hai! Woh ek Future IITian aur Game Developer hain. Poora AI dimag chalu karne ke liye upar ⚙️ API Key dalo.");
-      } else {
-        setBotReply(box, "Main abhi offline mode mein hoon. Mujhe asli AI banane ke liye upar ⚙️ API Key button dabakar apni Gemini Key dalo!");
+  let box = addTyping();
+  let sys = "Tumhara naam AYUSH AI hai. Tumhe Ayush Pandey (Ayush Bhai, Class 9th student aur Future IITian) ne code karke banaya hai. Agar koi puche tumhe kisne banaya, toh garv se Ayush Pandey ka naam lo. Hinglish ya Hindi mein chhota, smart aur friendly jawab do. Sawal: ";
+
+  // Engine 1: Try Google Gemini API if key exists
+  if (apiKey) {
+    try {
+      let endpoint = "https://googleapis.com" + encodeURIComponent(apiKey);
+      let response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: sys + q }] }] })
+      });
+      let data = await response.json();
+      if (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0]) {
+        setBotReply(box, data.candidates[0].content.parts[0].text);
+        return;
       }
-    }, 600);
-    return;
+    } catch (e) {
+      // Automatically switch to Engine 2 without showing error!
+    }
   }
 
-  // Live Gemini AI Call
-  let box = addTyping();
+  // Engine 2: Live Backup AI (Works without API key & bypasses Gemini network block)
   try {
-    let endpoint = "https://googleapis.com" + encodeURIComponent(apiKey);
-    let systemInstruction = "Tumhara naam AYUSH AI hai. Tumhe Ayush Pandey (Ayush Bhai, jo Class 9th ke student hain aur Future IITian hain) ne code karke banaya hai. Agar koi puche tumhe kisne banaya, toh garv se Ayush Pandey ka naam lo. Hinglish ya Hindi mein chhota, smart aur friendly jawab do. User ka sawal: ";
-
-    let response = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{
-          parts: [{ text: systemInstruction + q }]
-        }]
-      })
-    });
-
-    let data = await response.json();
-
-    if (data.error) {
-      setBotReply(box, "Google API Error: " + data.error.message);
-      return;
-    }
-
-    if (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0]) {
-      let answer = data.candidates[0].content.parts[0].text;
-      setBotReply(box, answer);
-    } else {
-      setBotReply(box, "AI se koi jawab nahi aaya, ek baar phir pucho!");
-    }
+    let backupAns = await askBackupAI(q, sys);
+    setBotReply(box, backupAns);
   } catch (err) {
-    setBotReply(box, "Network Error: Internet check karo (" + err.message + ")");
+    if (lower.includes("kisne") || lower.includes("banaya") || lower.includes("owner")) {
+      setBotReply(box, "Mujhe Ayush Pandey (Ayush Bhai) ne banaya hai! Woh ek Future IITian aur Developer hain.");
+    } else {
+      setBotReply(box, "Abhi mobile network slow hai, ek baar phir Send dabao!");
+    }
   }
 }
 
