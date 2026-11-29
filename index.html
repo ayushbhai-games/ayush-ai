@@ -1,212 +1,74 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>AYUSH AI | Created by Ayush Pandey</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AYUSH AI</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
-body{background:#060913;color:#f8fafc;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
-.top{background:#0f172a;border-bottom:1px solid #38bdf8;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
-.top h1{font-size:17px;color:#38bdf8;font-weight:800}
-.top p{font-size:10px;color:#94a3b8}
-.tbtns{display:flex;gap:6px}
-.kbtn{background:#1e293b;color:#fbbf24;border:1px solid #fbbf24;padding:5px 10px;border-radius:12px;font-size:11px;font-weight:700}
-.cbtn{background:#1e293b;color:#f87171;border:1px solid #f87171;padding:5px 9px;border-radius:12px;font-size:11px;font-weight:700}
-#chat{flex:1;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
-.msg{max-width:85%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
-.bot{background:#1e293b;border:1px solid #334155;align-self:flex-start}
-.user{background:#0284c7;color:#fff;align-self:flex-end}
-.acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.act{background:#0f172a;border:1px solid #38bdf8;color:#38bdf8;padding:4px 9px;border-radius:10px;font-size:11px;text-decoration:none}
-.art-box{margin-top:8px;border-radius:12px;overflow:hidden;border:1px solid #38bdf8;max-width:240px}
-.art-box img{width:100%;display:block}
-.dots{display:inline-flex;gap:5px;padding:4px 2px}
-.dots span{width:7px;height:7px;background:#38bdf8;border-radius:50%;animation:b 1.2s infinite ease-in-out}
-.dots span:nth-child(2){animation-delay:.2s}
-.dots span:nth-child(3){animation-delay:.4s}
-@keyframes b{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-6px);opacity:1}}
-.bar{background:#0f172a;padding:9px;display:flex;gap:7px;border-top:1px solid #1e293b;align-items:center}
-input{flex:1;background:#1e293b;border:1px solid #334155;color:#fff;padding:11px 14px;border-radius:22px;outline:none;font-size:14px}
-.ibtn{background:#8b5cf6;color:#fff;border:none;width:40px;height:40px;border-radius:50%;font-size:17px;flex-shrink:0}
-.snd{background:#38bdf8;color:#060913;border:none;padding:11px 18px;border-radius:22px;font-weight:900;font-size:14px;flex-shrink:0}
+body{background:#060913;color:#fff;display:flex;flex-direction:column;height:100dvh}
+.top{background:#0f172a;border-bottom:1px solid #38bdf8;padding:10px;display:flex;justify-content:space-between;align-items:center}
+.top h1{font-size:16px;color:#38bdf8}.top p{font-size:10px;color:#94a3b8}
+.btn{background:#1e293b;color:#fbbf24;border:1px solid #fbbf24;padding:5px 10px;border-radius:10px;font-size:11px}
+#chat{flex:1;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.4;white-space:pre-wrap}
+.bot{background:#1e293b;align-self:flex-start}.user{background:#0284c7;align-self:flex-end}
+.act{margin-top:6px;margin-right:6px;background:#0f172a;border:1px solid #38bdf8;color:#38bdf8;padding:3px 8px;border-radius:8px;font-size:11px;text-decoration:none;display:inline-block}
+.dots span{display:inline-block;width:6px;height:6px;background:#38bdf8;border-radius:50%;margin:0 2px;animation:b 1s infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes b{50%{transform:translateY(-5px)}}
+.bar{background:#0f172a;padding:8px;display:flex;gap:6px}
+input{flex:1;background:#1e293b;border:1px solid #334155;color:#fff;padding:10px;border-radius:20px;outline:none}
+.ibtn{background:#8b5cf6;color:#fff;border:none;width:38px;height:38px;border-radius:50%;font-size:16px}
+.snd{background:#38bdf8;color:#000;border:none;padding:10px 16px;border-radius:20px;font-weight:bold}
 </style>
 </head>
 <body>
 <div class="top">
-  <div><h1>⚡ AYUSH AI</h1><p>Created by Ayush Pandey • Future IITian</p></div>
-  <div class="tbtns">
-    <button type="button" class="cbtn" onclick="clearChat()">🗑️</button>
-    <button type="button" class="kbtn" onclick="setKey()">⚙️ API Key</button>
-  </div>
+<div><h1>⚡ AYUSH AI</h1><p>By Ayush Pandey • Future IITian</p></div>
+<button class="btn" onclick="setKey()">⚙️ API Key</button>
 </div>
-
-<div id="chat">
-  <div class="msg bot">Namaste! Main <b>AYUSH AI</b> hoon. Mujhe <b>Ayush Pandey (Future IITian & Developer)</b> ne banaya hai.<br><br>Mujhse kuch bhi pucho, code likhwao, maths solve karwao, ya 🎨 dabakar AI Photo banao!</div>
-</div>
-
+<div id="chat"><div class="msg bot">Namaste! Main <b>AYUSH AI</b> hoon, jise <b>Ayush Pandey</b> ne banaya hai. Kuch bhi pucho ya 🎨 dabakar photo banao!</div></div>
 <div class="bar">
-  <button type="button" class="ibtn" onclick="askArt()">🎨</button>
-  <input id="inp" placeholder="Kuch bhi pucho ya photo likho..." autocomplete="off">
-  <button type="button" class="snd" onclick="sendMsg()">Send</button>
+<button class="ibtn" onclick="art()">🎨</button>
+<input id="inp" placeholder="Yahan likho..." onkeydown="if(event.key==='Enter')go()">
+<button class="snd" onclick="go()">Send</button>
 </div>
-
 <script>
-var chat = document.getElementById("chat");
-var inp = document.getElementById("inp");
-var apiKey = localStorage.getItem("ayush_gemini_key") || "";
-
-inp.addEventListener("keydown", function(e) {
-  if (e.key === "Enter") { e.preventDefault(); sendMsg(); }
-});
-
-function setKey() {
-  var k = prompt("Apni Google Gemini API Key paste karo:", apiKey);
-  if (k !== null) {
-    apiKey = k.trim();
-    localStorage.setItem("ayush_gemini_key", apiKey);
-    alert("API Key Save ho gayi!");
-  }
+let chat=document.getElementById("chat"),inp=document.getElementById("inp"),key=localStorage.getItem("ayush_gemini_key")||"";
+function setKey(){let k=prompt("Gemini API Key paste karo:",key);if(k!==null){key=k.trim();localStorage.setItem("ayush_gemini_key",key);alert("Saved!")}}
+function say(t){try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t.replace(/[*#<>]/g,""));u.lang="hi-IN";speechSynthesis.speak(u)}catch(e){}}
+function art(){let p=prompt("Kaisi photo banani hai? (jaise: flying robot):");if(p){inp.value="image: "+p;go()}}
+function show(box,t){
+box.innerHTML="";let d=document.createElement("div");d.innerText=t;box.appendChild(d);
+let b=document.createElement("button");b.className="act";b.innerText="🔊 Suno";b.onclick=()=>say(t);box.appendChild(b);
+chat.scrollTop=chat.scrollHeight;say(t);
 }
-
-function clearChat() {
-  chat.innerHTML = '<div class="msg bot">Chat saaf ho gayi! Main <b>AYUSH AI</b> (by Ayush Pandey) taiyar hoon.</div>';
+function brain(q){
+let t=q.toLowerCase().trim();
+if(/^[0-9+\-*/().\s]+$/.test(t)&&/[+\-*/]/.test(t)){try{return"📐 Jawab: "+eval(t)}catch(e){}}
+if(t==="hi"||t==="hello"||t==="ji"||t.includes("namaste"))return"Hello bhai! Main AYUSH AI hoon. Batao aaj kya help karun?";
+if(t.includes("kisne")||t.includes("banaya")||t.includes("owner"))return"Mujhe Ayush Pandey (Class 9th student & Future IITian) ne banaya hai!";
+if(t.includes("iit"))return"🎯 Roz Maths ke 20 sawal lagao aur consistency rakho. Ayush bhai zaroor IIT crack karenge!";
+if(t.includes("joke"))return"😂 Teacher: Homework kyun nahi kiya? Student: Sir light nahi thi! Teacher: Mombatti jala lete! Student: Maachis bhi nahi thi!";
+return"⚡ Main AYUSH AI (by Ayush Pandey) hoon! Mujhse Maths (jaise 25*12), 'Tumhe kisne banaya?', 'IIT', 'Joke' pucho ya 🎨 dabakar photo banao!";
 }
-
-function speak(text) {
-  try {
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      var clean = text.replace(/[*#_`<>]/g, "").trim();
-      var u = new SpeechSynthesisUtterance(clean);
-      u.lang = "hi-IN";
-      window.speechSynthesis.speak(u);
-    }
-  } catch (e) {}
+async function go(){
+let q=inp.value.trim();if(!q)return;
+let u=document.createElement("div");u.className="msg user";u.innerText=q;chat.appendChild(u);inp.value="";
+let box=document.createElement("div");box.className="msg bot";box.innerHTML='<div class="dots"><span></span><span></span><span></span></div>';chat.appendChild(box);chat.scrollTop=chat.scrollHeight;
+if(q.toLowerCase().startsWith("image:")){
+let p=q.slice(6).trim()||"robot",url="https://pollinations.ai"+encodeURIComponent(p)+"?width=512&height=512&nologo=true&seed="+Date.now();
+box.innerHTML="<b>🎨 Yeh rahi photo:</b><br><img src='"+url+"' style='width:100%;max-width:230px;border-radius:10px;margin-top:6px'><br><a class='act' href='"+url+"' target='_blank'>⬇️ Open/Save</a>";
+say("Yeh rahi tumhari photo");return;
 }
-
-function copyTxt(text, btn) {
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(text);
-    btn.innerText = "✅ Copied";
-    setTimeout(function() { btn.innerText = "📋 Copy"; }, 1500);
-  }
+let sys="Tumhara naam AYUSH AI hai aur tumhe Ayush Pandey (Future IITian) ne banaya hai. Chhota jawab do: "+q;
+if(key){try{
+let r=await fetch("https://googleapis.com"+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:Array.of({parts:Array.of({text:sys})})})});
+let d=await r.json();if(d.candidates&&d.candidates.at(0)){show(box,d.candidates.at(0).content.parts.at(0).text);return}
+}catch(e){}}
+try{let r2=await fetch("https://pollinations.ai"+encodeURIComponent(sys));if(r2.ok){let t2=await r2.text();if(t2){show(box,t2);return}}}catch(e){}
+show(box,brain(q));
 }
-
-function setBotReply(box, text) {
-  box.innerHTML = "";
-  var d = document.createElement("div");
-  d.innerText = text;
-  box.appendChild(d);
-
-  var acts = document.createElement("div");
-  acts.className = "acts";
-
-  var sBtn = document.createElement("button");
-  sBtn.type = "button";
-  sBtn.className = "act";
-  sBtn.innerText = "🔊 Suno";
-  sBtn.onclick = function() { speak(text); };
-  acts.appendChild(sBtn);
-
-  var cBtn = document.createElement("button");
-  cBtn.type = "button";
-  cBtn.className = "act";
-  cBtn.innerText = "📋 Copy";
-  cBtn.onclick = function() { copyTxt(text, cBtn); };
-  acts.appendChild(cBtn);
-
-  box.appendChild(acts);
-  chat.scrollTop = chat.scrollHeight;
-  speak(text);
-}
-
-function askArt() {
-  var p = prompt("Kaisi photo banani hai? (Jaise: flying robot, cyber lion):");
-  if (p && p.trim()) {
-    inp.value = "image: " + p.trim();
-    sendMsg();
-  }
-}
-
-function makeCanvasArt(topic) {
-  var c = document.createElement("canvas");
-  c.width = 512; c.height = 512;
-  var x = c.getContext("2d");
-  var g = x.createLinearGradient(0, 0, 512, 512);
-  g.addColorStop(0, "#0f172a"); g.addColorStop(0.5, "#1d4ed8"); g.addColorStop(1, "#38bdf8");
-  x.fillStyle = g; x.fillRect(0, 0, 512, 512);
-  for (var i = 0; i < 70; i++) {
-    x.fillStyle = "rgba(255,255,255,0.65)";
-    x.beginPath(); x.arc(Math.random() * 512, Math.random() * 512, Math.random() * 3 + 1, 0, 6.28); x.fill();
-  }
-  x.strokeStyle = "rgba(255,255,255,0.3)"; x.lineWidth = 4;
-  x.beginPath(); x.arc(256, 230, 130, 0, 6.28); x.stroke();
-  var t = topic.toLowerCase(), ic = "⚡";
-  if (t.indexOf("robot") !== -1) ic = "🤖";
-  else if (t.indexOf("lion") !== -1 || t.indexOf("tiger") !== -1) ic = "🦁";
-  else if (t.indexOf("space") !== -1 || t.indexOf("rocket") !== -1) ic = "🚀";
-  else if (t.indexOf("car") !== -1) ic = "🏎️";
-  else if (t.indexOf("game") !== -1) ic = "🎮";
-  else if (t.indexOf("iit") !== -1) ic = "🎓";
-  x.font = "110px sans-serif"; x.textAlign = "center"; x.fillText(ic, 256, 265);
-  x.fillStyle = "#fff"; x.font = "bold 25px sans-serif"; x.fillText(topic.toUpperCase().slice(0, 22), 256, 415);
-  x.fillStyle = "#fbbf24"; x.font = "bold 14px sans-serif"; x.fillText("AYUSH AI STUDIO • BY AYUSH PANDEY", 256, 465);
-  return c.toDataURL("image/png");
-}
-
-function smartBrain(q) {
-  var t = q.toLowerCase().trim();
-  if (/^[0-9+\-*/().%\s]+$/.test(t) && /[+\-*/%]/.test(t)) {
-    try { return "📐 Calculation ka jawab hai: " + eval(t); } catch (e) {}
-  }
-  if (t === "hi" || t === "hello" || t === "hey" || t.indexOf("namaste") !== -1 || t.indexOf("hii") !== -1) {
-    return "Hello bhai! Main AYUSH AI hoon. Batao aaj kya smart kaam karna hai? Mujhse koi bhi sawal pucho ya 🎨 dabakar photo banao!";
-  }
-  if (t.indexOf("kaise ho") !== -1 || t.indexOf("haal") !== -1) {
-    return "Main ekdum mast aur full speed mein hoon bhai! Tum batao, tumhari padhai aur coding kaisi chal rahi hai?";
-  }
-  if (t.indexOf("kisne") !== -1 || t.indexOf("banaya") !== -1 || t.indexOf("creator") !== -1 || t.indexOf("kaun ho") !== -1 || t.indexOf("kon ho") !== -1) {
-    return "Main AYUSH AI hoon! Mujhe Ayush Pandey (Class 9th ke smart student, Game Developer aur Future IITian) ne code karke banaya hai!";
-  }
-  if (t.indexOf("iit") !== -1 || t.indexOf("jee") !== -1) {
-    return "🎯 IIT Mission: Roz Maths ke 20 sawal lagao, Physics ke concepts samjho aur consistency rakho. Ayush bhai zaroor IIT crack karenge!";
-  }
-  if (t.indexOf("newton") !== -1) {
-    return "⚛️ Newton's 3 Laws:\n1. Law of Inertia\n2. F = m × a\n3. Har action ka equal aur opposite reaction hota hai!";
-  }
-  if (t.indexOf("formula") !== -1 || t.indexOf("maths") !== -1) {
-    return "📐 Important Formulas:\n• (a+b)² = a² + 2ab + b²\n• h² = p² + b²\n• Circle Area = πr²\nKoi hisab puchna ho toh seedha likho jaise: 45*12";
-  }
-  if (t.indexOf("joke") !== -1 || t.indexOf("hasao") !== -1) {
-    return "😂 Teacher: Homework kyun nahi kiya?\nStudent: Sir, light nahi thi!\nTeacher: Toh mombatti jala lete!\nStudent: Sir, maachis bhi toh nahi thi!";
-  }
-  if (t.indexOf("motivation") !== -1 || t.indexOf("motivate") !== -1) {
-    return "🔥 'Sapne woh nahi jo neend mein aate hain, sapne woh hain jo sone nahi dete!' — Lage raho Future IITian Ayush!";
-  }
-  if (t.indexOf("time") !== -1 || t.indexOf("samay") !== -1) return "⏰ Abhi ka time hai: " + new Date().toLocaleTimeString();
-  if (t.indexOf("date") !== -1 || t.indexOf("tarikh") !== -1) return "📅 Aaj ki tarikh hai: " + new Date().toDateString();
-  if (t.indexOf("game") !== -1) return "🎮 Ayush bhai ke games khelne ke liye ayushbhai-games.github.io visit karo!";
-  return "⚡ Main AYUSH AI (by Ayush Pandey) hoon! Tum mujhse puch sakte ho:\n• 'Tumhe kisne banaya?'\n• Maths calculation (jaise 125*8)\n• 'Newton laws' ya 'Maths formula'\n• 'Joke' ya 'Motivation'\n• Ya 🎨 dabakar AI Photo banao!";
-}
-
-async function sendMsg() {
-  var q = inp.value.trim();
-  if (!q) return;
-
-  var u = document.createElement("div");
-  u.className = "msg user";
-  u.innerText = q;
-  chat.appendChild(u);
-  inp.value = "";
-  chat.scrollTop = chat.scrollHeight;
-
-  var box = document.createElement("div");
-  box.className = "msg bot";
-  box.innerHTML = '<div class="dots"><span></span><span></span><span></span></div>';
-  chat.appendChild(box);
-  chat.scrollTop = chat.scrollHeight;
-
-  var low = q.toLowerCase();
-  if (low.indexOf("image:") === 0 || low.indexOf("photo:") === 0 || low.indexOf("draw:") === 0) {
-    var topic = q.split(":").slice(1).join(":").trim() || "futuristic robot";
+</script>
+</body>
+</html>
