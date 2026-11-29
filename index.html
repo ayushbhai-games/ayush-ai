@@ -35,7 +35,7 @@ input{flex:1;background:#1e293b;border:1px solid #334155;color:#fff;padding:10px
 </div>
 <script>
 let chat=document.getElementById("chat"),inp=document.getElementById("inp"),key=localStorage.getItem("ayush_gemini_key")||"";
-function setKey(){let k=prompt("Gemini API Key paste karo:",key);if(k!==null){key=k.trim();localStorage.setItem("ayush_gemini_key",key);alert("Saved!")}}
+function setKey(){let k=prompt("Gemini API Key paste karo:",key);if(k!==null){key=k.trim();localStorage.setItem("ayush_gemini_key",key);alert("API Key Save ho gayi!")}}
 function say(t){try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t.replace(/[*#<>]/g,""));u.lang="hi-IN";speechSynthesis.speak(u)}catch(e){}}
 function art(){let p=prompt("Kaisi photo banani hai? (jaise: flying robot):");if(p){inp.value="image: "+p;go()}}
 function show(box,t){
@@ -43,14 +43,9 @@ box.innerHTML="";let d=document.createElement("div");d.innerText=t;box.appendChi
 let b=document.createElement("button");b.className="act";b.innerText="🔊 Suno";b.onclick=()=>say(t);box.appendChild(b);
 chat.scrollTop=chat.scrollHeight;say(t);
 }
-function brain(q){
-let t=q.toLowerCase().trim();
-if(/^[0-9+\-*/().\s]+$/.test(t)&&/[+\-*/]/.test(t)){try{return"📐 Jawab: "+eval(t)}catch(e){}}
-if(t==="hi"||t==="hello"||t==="ji"||t.includes("namaste"))return"Hello bhai! Main AYUSH AI hoon. Batao aaj kya help karun?";
-if(t.includes("kisne")||t.includes("banaya")||t.includes("owner"))return"Mujhe Ayush Pandey (Class 9th student & Future IITian) ne banaya hai!";
-if(t.includes("iit"))return"🎯 Roz Maths ke 20 sawal lagao aur consistency rakho. Ayush bhai zaroor IIT crack karenge!";
-if(t.includes("joke"))return"😂 Teacher: Homework kyun nahi kiya? Student: Sir light nahi thi! Teacher: Mombatti jala lete! Student: Maachis bhi nahi thi!";
-return"⚡ Main AYUSH AI (by Ayush Pandey) hoon! Mujhse Maths (jaise 25*12), 'Tumhe kisne banaya?', 'IIT', 'Joke' pucho ya 🎨 dabakar photo banao!";
+async function askGemini(model,sys){
+let r=await fetch("https://googleapis.com"+model+":generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:Array.of({parts:Array.of({text:sys})})})});
+return await r.json();
 }
 async function go(){
 let q=inp.value.trim();if(!q)return;
@@ -61,13 +56,15 @@ let p=q.slice(6).trim()||"robot",url="https://pollinations.ai"+encodeURIComponen
 box.innerHTML="<b>🎨 Yeh rahi photo:</b><br><img src='"+url+"' style='width:100%;max-width:230px;border-radius:10px;margin-top:6px'><br><a class='act' href='"+url+"' target='_blank'>⬇️ Open/Save</a>";
 say("Yeh rahi tumhari photo");return;
 }
-let sys="Tumhara naam AYUSH AI hai aur tumhe Ayush Pandey (Future IITian) ne banaya hai. Chhota jawab do: "+q;
-if(key){try{
-let r=await fetch("https://googleapis.com"+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:Array.of({parts:Array.of({text:sys})})})});
-let d=await r.json();if(d.candidates&&d.candidates.at(0)){show(box,d.candidates.at(0).content.parts.at(0).text);return}
-}catch(e){}}
-try{let r2=await fetch("https://pollinations.ai"+encodeURIComponent(sys));if(r2.ok){let t2=await r2.text();if(t2){show(box,t2);return}}}catch(e){}
-show(box,brain(q));
+if(!key){show(box,"⚠️ Pehle upar ⚙️ API Key button dabakar apni Google Gemini Key dalo!");return}
+let sys="Tumhara naam AYUSH AI hai aur tumhe Ayush Pandey (Future IITian) ne banaya hai. Chhota aur smart jawab do: "+q;
+try{
+let d=await askGemini("gemini-2.0-flash",sys);
+if(d.error)d=await askGemini("gemini-2.5-flash",sys);
+if(d.error){show(box,"Google Key Error: "+d.error.message);return}
+if(d.candidates&&d.candidates.at(0)){show(box,d.candidates.at(0).content.parts.at(0).text);return}
+show(box,"Koi jawab nahi mila, dobara pucho!");
+}catch(e){show(box,"Network Error: Internet check karo ("+e.message+")")}
 }
 </script>
 </body>
