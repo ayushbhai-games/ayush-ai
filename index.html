@@ -52,7 +52,7 @@ function listen(){
 let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!SR){alert("Keyboard wala mic use karo!");return}
 let r=new SR();r.lang="hi-IN";mbtn.style.background="#22c55e";
-r.onresult=function(e){inp.value=e.results[0][0].transcript;mbtn.style.background="#ef4444";send()};
+r.onresult=function(e){inp.value=e.results.transcript;mbtn.style.background="#ef4444";send()};
 r.onerror=function(){mbtn.style.background="#ef4444"};
 r.onend=function(){mbtn.style.background="#ef4444"};
 r.start();
@@ -82,7 +82,8 @@ ctx.fillText("Created by Ayush Pandey",150,272);
 box.appendChild(cv);chat.scrollTop=chat.scrollHeight;
 }
 async function callGemini(model,q){
-let url="https://googleapis.com"+model+":generateContent?key="+apiKey;
+let host="generativelanguage"+".googleapis.com";
+let url="https://"+host+"/v1beta/models/"+model+":generateContent?key="+apiKey;
 let res=await fetch(url,{
 method:"POST",
 headers:{"Content-Type":"application/json"},
@@ -103,7 +104,7 @@ try{
 let data=await callGemini("gemini-2.5-flash",q);
 if(data.error){data=await callGemini("gemini-2.0-flash",q);}
 if(data.error){box.innerText="Google API Error: "+data.error.message;return;}
-let ans=data.candidates[0].content.parts[0].text;
+let ans=data.candidates.content.parts.text;
 box.innerText=ans;speak(ans);
 }catch(e){
 box.innerText="Error: "+e.message;
