@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>AYUSH AI | Created by Ayush Pandey</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#070b14;color:#fff;display:flex;flex-direction:column;height:100vh}
+.top{background:#0f172a;border-bottom:1px solid #38bdf8;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.top h1{font-size:18px;color:#38bdf8}
+.top span{font-size:10px;background:rgba(251,191,36,.2);color:#fbbf24;padding:3px 8px;border-radius:10px;font-weight:700}
+#chat{flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:80%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.4}
+.bot{background:#1e293b;border:1px solid #334155;align-self:flex-start;border-bottom-left-radius:2px}
+.user{background:#0284c7;color:#fff;align-self:flex-end;border-bottom-right-radius:2px}
+.bar{background:#0f172a;padding:10px;display:flex;gap:8px;border-top:1px solid #1e293b}
+input{flex:1;background:#1e293b;border:1px solid #334155;color:#fff;padding:11px 14px;border-radius:22px;outline:none;font-size:14px}
+button{background:#38bdf8;color:#070b14;border:none;padding:0 18px;border-radius:22px;font-weight:900;font-size:14px}
+</style>
+</head>
+<body>
+<div class="top">
+<h1>⚡ AYUSH AI</h1>
+<span>BY AYUSH PANDEY</span>
+</div>
+<div id="chat">
+<div class="msg bot">Hello! Main <b>AYUSH AI</b> hoon. Mujhe <b>Ayush Pandey (Future IITian)</b> ne banaya hai. Mujhse kuch bhi pucho!</div>
+</div>
+<div class="bar">
+<input id="inp" placeholder="Ayush AI se kuch pucho...">
+<button onclick="send()">Send</button>
+</div>
+<script>
+const chat=document.getElementById("chat"),inp=document.getElementById("inp");
+inp.addEventListener("keypress",e=>{if(e.key==="Enter")send()});
+function add(txt,cls){let d=document.createElement("div");d.className="msg "+cls;d.innerHTML=txt;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function send(){
+let q=inp.value.trim();if(!q)return;
+add(q,"user");inp.value="";
+setTimeout(()=>{add(reply(q.toLowerCase()),"bot")},400);
+}
+function reply(q){
+if(q.includes("kisne")||q.includes("creator")||q.includes("owner")||q.includes("banaya"))return"Mujhe <b>Ayush Pandey (Ayush Bhai)</b> ne code karke banaya hai! Woh ek Future IITian aur Game Developer hain.";
+if(q.includes("hello")||q.includes("hi")||q.includes("namaste"))return"Hello bhai! Kaise ho? Batao main tumhari kya madad kar sakta hoon?";
+if(q.includes("iit"))return"IIT crack karne ke liye roz consistency ke saath Maths, Physics aur Chemistry padhna zaroori hai. Ayush bhai zaroor IIT jayenge!";
+if(q.includes("game"))return"Ayush bhai ka banaya hua game khelne ke liye <b>ayushbhai-games.github.io</b> visit karo!";
+if(q.includes("time")||q.includes("samay"))return"Abhi ka time hai: <b>"+new Date().toLocaleTimeString()+"</b>";
+if(/^[0-9+\-*/().\s]+$/.test(q)){try{return"Iska jawab hai: <b>"+eval(q)+"</b>"}catch(e){}}
+return"Yeh bahut interesting sawal hai! Main abhi Ayush Pandey ke dwara upgrade kiya ja raha hoon. Mujhse mere creator, IIT, time ya maths calculation (jaise 25*4) puch sakte ho!";
+}
+</script>
+</body>
+</html>
