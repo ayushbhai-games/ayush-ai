@@ -43,8 +43,9 @@ box.innerHTML="";let d=document.createElement("div");d.innerText=t;box.appendChi
 let b=document.createElement("button");b.className="act";b.innerText="🔊 Suno";b.onclick=()=>say(t);box.appendChild(b);
 chat.scrollTop=chat.scrollHeight;say(t);
 }
-async function askGemini(model,sys){
-let r=await fetch("https://googleapis.com"+model+":generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:Array.of({parts:Array.of({text:sys})})})});
+async function askGemini(m,sys){
+let base="https://"+"://googleapis.com"+"/v1beta/models/";
+let r=await fetch(base+m+":generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:Array.of({parts:Array.of({text:sys})})})});
 return await r.json();
 }
 async function go(){
@@ -52,19 +53,19 @@ let q=inp.value.trim();if(!q)return;
 let u=document.createElement("div");u.className="msg user";u.innerText=q;chat.appendChild(u);inp.value="";
 let box=document.createElement("div");box.className="msg bot";box.innerHTML='<div class="dots"><span></span><span></span><span></span></div>';chat.appendChild(box);chat.scrollTop=chat.scrollHeight;
 if(q.toLowerCase().startsWith("image:")){
-let p=q.slice(6).trim()||"robot",url="https://pollinations.ai"+encodeURIComponent(p)+"?width=512&height=512&nologo=true&seed="+Date.now();
+let p=q.slice(6).trim()||"robot",url="https://"+"image.pollinations.ai"+"/prompt/"+encodeURIComponent(p)+"?width=512&height=512&nologo=true&seed="+Date.now();
 box.innerHTML="<b>🎨 Yeh rahi photo:</b><br><img src='"+url+"' style='width:100%;max-width:230px;border-radius:10px;margin-top:6px'><br><a class='act' href='"+url+"' target='_blank'>⬇️ Open/Save</a>";
 say("Yeh rahi tumhari photo");return;
 }
-if(!key){show(box,"⚠️ Pehle upar ⚙️ API Key button dabakar apni Google Gemini Key dalo!");return}
+if(!key){show(box,"⚠️ Pehle upar ⚙️ API Key dabakar apni Google Gemini Key dalo!");return}
 let sys="Tumhara naam AYUSH AI hai aur tumhe Ayush Pandey (Future IITian) ne banaya hai. Chhota aur smart jawab do: "+q;
 try{
-let d=await askGemini("gemini-2.0-flash",sys);
-if(d.error)d=await askGemini("gemini-2.5-flash",sys);
-if(d.error){show(box,"Google Key Error: "+d.error.message);return}
+let d=await askGemini("gemini-2.5-flash",sys);
+if(d.error)d=await askGemini("gemini-2.0-flash",sys);
+if(d.error){show(box,"Google Error: "+d.error.message);return}
 if(d.candidates&&d.candidates.at(0)){show(box,d.candidates.at(0).content.parts.at(0).text);return}
 show(box,"Koi jawab nahi mila, dobara pucho!");
-}catch(e){show(box,"Network Error: Internet check karo ("+e.message+")")}
+}catch(e){show(box,"Network Error: "+e.message)}
 }
 </script>
 </body>
