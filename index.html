@@ -2,31 +2,31 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>AYUSH AI | Voice, Chat & Image AI</title>
+<title>AYUSH AI | Pro Voice & Live AI</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
 body{background:#070b14;color:#fff;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
-.top{background:#0f172a;border-bottom:1px solid #38bdf8;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
-.top h1{font-size:17px;color:#38bdf8}
-.kbtn{background:#1e293b;color:#fbbf24;border:1px solid #fbbf24;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:700}
+.top{background:linear-gradient(90deg,#0f172a,#1e293b);border-bottom:1px solid #38bdf8;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.top h1{font-size:18px;color:#38bdf8;letter-spacing:.5px}
+.kbtn{background:#0f172a;color:#fbbf24;border:1px solid #fbbf24;padding:5px 12px;border-radius:14px;font-size:12px;font-weight:700}
 #chat{flex:1;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:82%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.4;white-space:pre-wrap}
-.bot{background:#1e293b;border:1px solid #334155;align-self:flex-start}
-.user{background:#0284c7;color:#fff;align-self:flex-end}
-.msg img{width:100%;border-radius:10px;margin-top:6px;display:block}
-.bar{background:#0f172a;padding:8px;display:flex;gap:6px;border-top:1px solid #1e293b;align-items:center}
-input{flex:1;background:#1e293b;border:1px solid #334155;color:#fff;padding:10px 12px;border-radius:20px;outline:none;font-size:14px}
-.mic{background:#ef4444;color:#fff;border:none;width:40px;height:40px;border-radius:50%;font-size:18px}
-.snd{background:#38bdf8;color:#070b14;border:none;padding:10px 16px;border-radius:20px;font-weight:900;font-size:14px}
+.msg{max-width:84%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+.bot{background:#1e293b;border:1px solid #334155;align-self:flex-start;border-bottom-left-radius:4px}
+.user{background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg canvas{width:100%;max-width:260px;border-radius:12px;margin-top:8px;display:block;border:1px solid #38bdf8}
+.bar{background:#0f172a;padding:8px 10px;display:flex;gap:8px;border-top:1px solid #1e293b;align-items:center}
+input{flex:1;background:#1e293b;border:1px solid #334155;color:#fff;padding:11px 14px;border-radius:22px;outline:none;font-size:14px}
+.mic{background:#ef4444;color:#fff;border:none;width:42px;height:42px;border-radius:50%;font-size:18px;flex-shrink:0}
+.snd{background:#38bdf8;color:#070b14;border:none;padding:11px 18px;border-radius:22px;font-weight:900;font-size:14px;flex-shrink:0}
 </style>
 </head>
 <body>
 <div class="top">
-<h1>⚡ AYUSH AI</h1>
+<h1>⚡ AYUSH AI PRO</h1>
 <button class="kbtn" onclick="setKey()">⚙️ API Key</button>
 </div>
 <div id="chat">
-<div class="msg bot">Hello! Main <b>AYUSH AI</b> hoon (by <b>Ayush Pandey</b>).<br>• Kuch bhi pucho ya 🎤 bolo<br>• Photo banane ke liye likho: <b>image: flying robot</b></div>
+<div class="msg bot">Hello! Main <b>AYUSH AI PRO</b> hoon (by <b>Ayush Pandey</b>).<br>• Kuch bhi pucho ya 🎤 bolo<br>• Art banane ke liye likho: <b>image: flying robot</b></div>
 </div>
 <div class="bar">
 <button class="mic" id="mbtn" onclick="listen()">🎤</button>
@@ -35,40 +35,79 @@ input{flex:1;background:#1e293b;border:1px solid #334155;color:#fff;padding:10px
 </div>
 <script>
 const chat=document.getElementById("chat"),inp=document.getElementById("inp"),mbtn=document.getElementById("mbtn");
-let apiKey=localStorage.getItem("ayush_gemini_key")||"";
-inp.addEventListener("keypress",e=>{if(e.key==="Enter")send()});
-function setKey(){let k=prompt("Apni Google Gemini API Key paste karo:",apiKey);if(k!==null){apiKey=k.trim();localStorage.setItem("ayush_gemini_key",apiKey);alert("API Key Save ho gayi!")}}
-function speak(t){if('speechSynthesis' in window){window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t.replace(/[*#_]/g,''));u.lang="hi-IN";window.speechSynthesis.speak(u)}}
+let apiKey=(localStorage.getItem("ayush_gemini_key")||"").replace(/\s+/g,"");
+inp.addEventListener("keypress",function(e){if(e.key==="Enter")send()});
+function setKey(){
+let k=prompt("Apni Google Gemini API Key paste karo:",apiKey);
+if(k!==null){apiKey=k.replace(/\s+/g,"");localStorage.setItem("ayush_gemini_key",apiKey);alert("API Key Save ho gayi!")}
+}
+function speak(t){
+if("speechSynthesis" in window){
+window.speechSynthesis.cancel();
+let u=new SpeechSynthesisUtterance(t.replace(/[*#_`]/g,""));
+u.lang="hi-IN";window.speechSynthesis.speak(u);
+}
+}
 function listen(){
 let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!SR){alert("Keyboard wala mic use karo!");return}
 let r=new SR();r.lang="hi-IN";mbtn.style.background="#22c55e";
-r.onresult=e=>{inp.value=e.results[0][0].transcript;mbtn.style.background="#ef4444";send()};
-r.onerror=()=>{mbtn.style.background="#ef4444"};
-r.onend=()=>{mbtn.style.background="#ef4444"};
+r.onresult=function(e){inp.value=e.results[0][0].transcript;mbtn.style.background="#ef4444";send()};
+r.onerror=function(){mbtn.style.background="#ef4444"};
+r.onend=function(){mbtn.style.background="#ef4444"};
 r.start();
 }
-function add(txt,cls){let d=document.createElement("div");d.className="msg "+cls;d.innerHTML=txt;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function add(txt,cls){
+let d=document.createElement("div");d.className="msg "+cls;d.innerHTML=txt;
+chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;
+}
+function drawArt(promptText){
+let box=add("Ye raha tumhara AI Art: <b>"+promptText+"</b>","bot");
+let cv=document.createElement("canvas");cv.width=300;cv.height=300;
+let ctx=cv.getContext("2d");
+let g=ctx.createLinearGradient(0,0,300,300);
+g.addColorStop(0,"#0f172a");g.addColorStop(0.5,"#0284c7");g.addColorStop(1,"#7c3aed");
+ctx.fillStyle=g;ctx.fillRect(0,0,300,300);
+for(let i=0;i<35;i++){
+ctx.fillStyle="rgba(255,255,255,"+(Math.random()*0.5+0.1)+")";
+ctx.beginPath();ctx.arc(Math.random()*300,Math.random()*300,Math.random()*18+2,0,Math.PI*2);ctx.fill();
+}
+ctx.strokeStyle="#38bdf8";ctx.lineWidth=3;ctx.strokeRect(12,12,276,276);
+ctx.fillStyle="#fbbf24";ctx.font="bold 14px sans-serif";ctx.textAlign="center";
+ctx.fillText("AYUSH AI ART STUDIO",150,42);
+ctx.fillStyle="#ffffff";ctx.font="bold 20px sans-serif";
+ctx.fillText(promptText.toUpperCase().slice(0,22),150,155);
+ctx.fillStyle="#cbd5e1";ctx.font="12px sans-serif";
+ctx.fillText("Created by Ayush Pandey",150,272);
+box.appendChild(cv);chat.scrollTop=chat.scrollHeight;
+}
+async function callGemini(model,q){
+let url="https://googleapis.com"+model+":generateContent?key="+apiKey;
+let res=await fetch(url,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({contents:[{parts:[{text:"Tumhara naam AYUSH AI hai aur tumhe Ayush Pandey (Future IITian) ne banaya hai. Hindi ya Hinglish mein chhota aur smart jawab do: "+q}]}]})
+});
+return await res.json();
+}
 async function send(){
 let q=inp.value.trim();if(!q)return;
 add(q,"user");inp.value="";
 if(q.toLowerCase().startsWith("image:")||q.toLowerCase().startsWith("photo:")){
-let p=q.split(":").slice(1).join(":").trim()||"futuristic robot";
-let url="https://pollinations.ai"+encodeURIComponent(p)+"?width=512&height=512&nologo=true";
-add("Ye rahi tumhari photo: <b>"+p+"</b><img src='"+url+"'>","bot");return;
+let p=q.split(":").slice(1).join(":").trim()||"Future IITian";
+drawArt(p);return;
 }
 let box=add("Soch raha hoon...","bot");
 if(!apiKey){box.innerText="Pehle upar ⚙️ API Key dabakar apni Gemini Key dalo!";return}
 try{
-let res=await fetch("https://googleapis.com"+encodeURIComponent(apiKey),{
-method:"POST",headers:{"Content-Type":"application/json"},
-body:JSON.stringify({contents:[{parts:[{text:"Tumhara naam AYUSH AI hai aur tumhe Ayush Pandey (Future IITian) ne banaya hai. Chhota aur smart jawab do: "+q}]}]})
-});
-let data=await res.json();
-if(data.error){box.innerText="Google Error: "+data.error.message;return}
-let ans=data.candidates?.[0]?.content?.parts?.[0]?.text||"Koi jawab nahi mila.";
+let data=await callGemini("gemini-2.5-flash",q);
+if(data.error){data=await callGemini("gemini-2.0-flash",q);}
+if(data.error){box.innerText="Google API Error: "+data.error.message;return;}
+let ans=data.candidates[0].content.parts[0].text;
 box.innerText=ans;speak(ans);
-}catch(e){box.innerText="Network Error: "+e.message}
+}catch(e){
+box.innerText="Error: "+e.message;
+}
 }
 </script>
 </body>
