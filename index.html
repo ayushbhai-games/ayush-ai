@@ -1,115 +1,394 @@
 <!DOCTYPE html>
-<html>
+<html lang="hi">
 <head>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>AYUSH AI | Pro Voice & Live AI</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>AYUSH AI PRO | Voice & Live AI</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
-body{background:#070b14;color:#fff;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
-.top{background:linear-gradient(90deg,#0f172a,#1e293b);border-bottom:1px solid #38bdf8;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
-.top h1{font-size:18px;color:#38bdf8;letter-spacing:.5px}
-.kbtn{background:#0f172a;color:#fbbf24;border:1px solid #fbbf24;padding:5px 12px;border-radius:14px;font-size:12px;font-weight:700}
-#chat{flex:1;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:84%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
-.bot{background:#1e293b;border:1px solid #334155;align-self:flex-start;border-bottom-left-radius:4px}
-.user{background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-.msg canvas{width:100%;max-width:260px;border-radius:12px;margin-top:8px;display:block;border:1px solid #38bdf8}
-.bar{background:#0f172a;padding:8px 10px;display:flex;gap:8px;border-top:1px solid #1e293b;align-items:center}
-input{flex:1;background:#1e293b;border:1px solid #334155;color:#fff;padding:11px 14px;border-radius:22px;outline:none;font-size:14px}
-.mic{background:#ef4444;color:#fff;border:none;width:42px;height:42px;border-radius:50%;font-size:18px;flex-shrink:0}
-.snd{background:#38bdf8;color:#070b14;border:none;padding:11px 18px;border-radius:22px;font-weight:900;font-size:14px;flex-shrink:0}
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  body {
+    background: #060a13;
+    color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+  }
+  .top {
+    background: linear-gradient(90deg, #0b1324, #162238);
+    border-bottom: 1px solid #38bdf8;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    font-size: 17px;
+    color: #38bdf8;
+    letter-spacing: 0.4px;
+  }
+  .brand p {
+    font-size: 11px;
+    color: #94a3b8;
+  }
+  .kbtn {
+    background: #0f172a;
+    color: #fbbf24;
+    border: 1px solid #fbbf24;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  #chat {
+    flex: 1;
+    padding: 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+  }
+  .msg {
+    max-width: 85%;
+    padding: 11px 14px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+  .bot {
+    background: #131c2e;
+    border: 1px solid #26354f;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+  .user {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #ffffff;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+  .msg canvas {
+    width: 100%;
+    max-width: 260px;
+    border-radius: 12px;
+    margin-top: 8px;
+    display: block;
+    border: 1px solid #38bdf8;
+  }
+  .bar {
+    background: #0b1324;
+    border-top: 1px solid #1e293b;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    flex-shrink: 0;
+  }
+  .mic {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: #ef4444;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  #inp {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: #131c2e;
+    border: 1px solid #334155;
+    color: #ffffff;
+    padding: 11px 14px;
+    border-radius: 999px;
+    outline: none;
+    font-size: 14px;
+  }
+  #inp:focus {
+    border-color: #38bdf8;
+  }
+  .snd {
+    background: #38bdf8;
+    color: #060a13;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
 </style>
 </head>
 <body>
-<div class="top">
-<h1>⚡ AYUSH AI PRO</h1>
-<button class="kbtn" onclick="setKey()">⚙️ API Key</button>
-</div>
-<div id="chat">
-<div class="msg bot">Hello! Main <b>AYUSH AI PRO</b> hoon (by <b>Ayush Pandey</b>).<br>• Kuch bhi pucho ya 🎤 bolo<br>• Art banane ke liye likho: <b>image: flying robot</b></div>
-</div>
-<div class="bar">
-<button class="mic" id="mbtn" onclick="listen()">🎤</button>
-<input id="inp" placeholder="Sawal pucho ya 'image: ...' likho">
-<button class="snd" onclick="send()">Send</button>
-</div>
+
+<header class="top">
+  <div class="brand">
+    <h1>⚡ AYUSH AI PRO</h1>
+    <p>Created by Ayush Pandey • Gemini 3.8 Flash</p>
+  </div>
+  <button type="button" class="kbtn" id="apiKeyBtn">⚙️ API Key</button>
+</header>
+
+<main id="chat">
+  <div class="msg bot">Namaste! Main <b>AYUSH AI PRO</b> hoon (Created by <b>Ayush Pandey</b>).
+• Kuch bhi sawal pucho ya 🎤 dabakar bolo
+• Art banane ke liye likho: <b>image: flying robot</b></div>
+</main>
+
+<footer class="bar">
+  <button type="button" class="mic" id="micBtn" aria-label="Voice Input">🎤</button>
+  <input type="text" id="inp" placeholder="Likho ya 'image: ...'" autocomplete="off">
+  <button type="button" class="snd" id="sendBtn">Send</button>
+</footer>
+
 <script>
-const chat=document.getElementById("chat"),inp=document.getElementById("inp"),mbtn=document.getElementById("mbtn");
-let apiKey=(localStorage.getItem("ayush_gemini_key")||"").replace(/\s+/g,"");
-inp.addEventListener("keypress",function(e){if(e.key==="Enter")send()});
-function setKey(){
-let k=prompt("Apni Google Gemini API Key paste karo:",apiKey);
-if(k!==null){apiKey=k.replace(/\s+/g,"");localStorage.setItem("ayush_gemini_key",apiKey);alert("API Key Save ho gayi!")}
-}
-function speak(t){
-if("speechSynthesis" in window){
-window.speechSynthesis.cancel();
-let u=new SpeechSynthesisUtterance(t.replace(/[*#_`]/g,""));
-u.lang="hi-IN";window.speechSynthesis.speak(u);
-}
-}
-function listen(){
-let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){alert("Keyboard wala mic use karo!");return}
-let r=new SR();r.lang="hi-IN";mbtn.style.background="#22c55e";
-r.onresult=function(e){inp.value=e.results.transcript;mbtn.style.background="#ef4444";send()};
-r.onerror=function(){mbtn.style.background="#ef4444"};
-r.onend=function(){mbtn.style.background="#ef4444"};
-r.start();
-}
-function add(txt,cls){
-let d=document.createElement("div");d.className="msg "+cls;d.innerHTML=txt;
-chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;
-}
-function drawArt(promptText){
-let box=add("Ye raha tumhara AI Art: <b>"+promptText+"</b>","bot");
-let cv=document.createElement("canvas");cv.width=300;cv.height=300;
-let ctx=cv.getContext("2d");
-let g=ctx.createLinearGradient(0,0,300,300);
-g.addColorStop(0,"#0f172a");g.addColorStop(0.5,"#0284c7");g.addColorStop(1,"#7c3aed");
-ctx.fillStyle=g;ctx.fillRect(0,0,300,300);
-for(let i=0;i<35;i++){
-ctx.fillStyle="rgba(255,255,255,"+(Math.random()*0.5+0.1)+")";
-ctx.beginPath();ctx.arc(Math.random()*300,Math.random()*300,Math.random()*18+2,0,Math.PI*2);ctx.fill();
-}
-ctx.strokeStyle="#38bdf8";ctx.lineWidth=3;ctx.strokeRect(12,12,276,276);
-ctx.fillStyle="#fbbf24";ctx.font="bold 14px sans-serif";ctx.textAlign="center";
-ctx.fillText("AYUSH AI ART STUDIO",150,42);
-ctx.fillStyle="#ffffff";ctx.font="bold 20px sans-serif";
-ctx.fillText(promptText.toUpperCase().slice(0,22),150,155);
-ctx.fillStyle="#cbd5e1";ctx.font="12px sans-serif";
-ctx.fillText("Created by Ayush Pandey",150,272);
-box.appendChild(cv);chat.scrollTop=chat.scrollHeight;
-}
-async function callGemini(model,q){
-let host="generativelanguage"+".googleapis.com";
-let url="https://"+host+"/v1beta/models/"+model+":generateContent?key="+apiKey;
-let res=await fetch(url,{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({contents:[{parts:[{text:"Tumhara naam AYUSH AI hai aur tumhe Ayush Pandey (Future IITian) ne banaya hai. Hindi ya Hinglish mein chhota aur smart jawab do: "+q}]}]})
-});
-return await res.json();
-}
-async function send(){
-let q=inp.value.trim();if(!q)return;
-add(q,"user");inp.value="";
-if(q.toLowerCase().startsWith("image:")||q.toLowerCase().startsWith("photo:")){
-let p=q.split(":").slice(1).join(":").trim()||"Future IITian";
-drawArt(p);return;
-}
-let box=add("Soch raha hoon...","bot");
-if(!apiKey){box.innerText="Pehle upar ⚙️ API Key dabakar apni Gemini Key dalo!";return}
-try{
-let data=await callGemini("gemini-2.5-flash",q);
-if(data.error){data=await callGemini("gemini-2.0-flash",q);}
-if(data.error){box.innerText="Google API Error: "+data.error.message;return;}
-let ans=data.candidates.content.parts.text;
-box.innerText=ans;speak(ans);
-}catch(e){
-box.innerText="Error: "+e.message;
-}
-}
+(function() {
+  var MODEL_NAME = "gemini-3.8-flash";
+  var STORAGE_KEY = "ayush_ai_pro_gemini_key";
+
+  var chatEl = document.getElementById("chat");
+  var inpEl = document.getElementById("inp");
+  var sendBtn = document.getElementById("sendBtn");
+  var micBtn = document.getElementById("micBtn");
+  var apiKeyBtn = document.getElementById("apiKeyBtn");
+
+  var apiKey = "";
+  try {
+    var savedKey = window.localStorage.getItem(STORAGE_KEY);
+    if (savedKey) {
+      apiKey = savedKey.replace(/\s+/g, "");
+    }
+  } catch (e) {}
+
+  function appendMessage(htmlOrText, senderClass, isPlainText) {
+    var div = document.createElement("div");
+    div.className = "msg " + senderClass;
+    if (isPlainText) {
+      div.innerText = htmlOrText;
+    } else {
+      div.innerHTML = htmlOrText;
+    }
+    chatEl.appendChild(div);
+    chatEl.scrollTop = chatEl.scrollHeight;
+    return div;
+  }
+
+  function handleSetKey() {
+    var entered = window.prompt("Apni Google Gemini API Key paste karo:", apiKey);
+    if (entered !== null) {
+      apiKey = entered.replace(/\s+/g, "");
+      try {
+        if (apiKey) {
+          window.localStorage.setItem(STORAGE_KEY, apiKey);
+        } else {
+          window.localStorage.removeItem(STORAGE_KEY);
+        }
+      } catch (e) {}
+      window.alert(apiKey ? "API Key save ho gayi!" : "API Key khali hai.");
+    }
+  }
+
+  function speakReply(text) {
+    try {
+      if ("speechSynthesis" in window && text) {
+        window.speechSynthesis.cancel();
+        var cleanText = text.replace(/[*#_`~]/g, "");
+        var utter = new SpeechSynthesisUtterance(cleanText);
+        utter.lang = "hi-IN";
+        window.speechSynthesis.speak(utter);
+      }
+    } catch (e) {}
+  }
+
+  function handleVoice() {
+    var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      window.alert("Is browser mein mic support nahi hai, keyboard ka mic use karo.");
+      return;
+    }
+    var rec = new SpeechRec();
+    rec.lang = "hi-IN";
+    rec.interimResults = false;
+    micBtn.style.background = "#22c55e";
+
+    rec.onresult = function(event) {
+      micBtn.style.background = "#ef4444";
+      var spoken = "";
+      if (event.results && event.results[0] && event.results[0][0]) {
+        spoken = event.results[0][0].transcript || "";
+      }
+      if (spoken.trim()) {
+        inpEl.value = spoken.trim();
+        handleSend();
+      }
+    };
+
+    rec.onerror = function() {
+      micBtn.style.background = "#ef4444";
+    };
+
+    rec.onend = function() {
+      micBtn.style.background = "#ef4444";
+    };
+
+    rec.start();
+  }
+
+  function createArtCard(promptLabel) {
+    var box = appendMessage("Ye raha tumhara AI Art: <b>" + promptLabel + "</b>", "bot", false);
+    var canvas = document.createElement("canvas");
+    canvas.width = 300;
+    canvas.height = 300;
+    var ctx = canvas.getContext("2d");
+
+    var grad = ctx.createLinearGradient(0, 0, 300, 300);
+    grad.addColorStop(0, "#090d16");
+    grad.addColorStop(0.5, "#0369a1");
+    grad.addColorStop(1, "#6d28d9");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 300, 300);
+
+    for (var i = 0; i < 36; i++) {
+      ctx.fillStyle = "rgba(255,255,255," + (Math.random() * 0.45 + 0.1).toFixed(2) + ")";
+      ctx.beginPath();
+      ctx.arc(
+        Math.random() * 300,
+        Math.random() * 300,
+        Math.random() * 16 + 2,
+        0,
+        Math.PI * 2
+      );
+      ctx.fill();
+    }
+
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(12, 12, 276, 276);
+
+    ctx.fillStyle = "#fbbf24";
+    ctx.font = "bold 13px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("AYUSH AI ART STUDIO", 150, 42);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 20px sans-serif";
+    ctx.fillText(promptLabel.toUpperCase().slice(0, 22), 150, 155);
+
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "12px sans-serif";
+    ctx.fillText("Created by Ayush Pandey", 150, 272);
+
+    box.appendChild(canvas);
+    chatEl.scrollTop = chatEl.scrollHeight;
+  }
+
+  function fetchGeminiReply(userPrompt) {
+    var clean = (apiKey || "").replace(/\s+/g, "");
+    var endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" +
+      encodeURIComponent(MODEL_NAME) +
+      ":generateContent?key=" +
+      encodeURIComponent(clean);
+
+    var systemInstruction =
+      "Tumhara naam AYUSH AI hai aur tumhe Ayush Pandey ne banaya hai. Agar koi tumhara naam ya creator puche to hamesha batao ki tum AYUSH AI ho aur Ayush Pandey ne banaya hai. Hindi ya Hinglish mein saaf, smart aur helpful jawab do: ";
+
+    return fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        contents: [
+          {
+            parts: [{ text: systemInstruction + userPrompt }]
+          }
+        ]
+      })
+    }).then(function(response) {
+      return response.json().then(function(data) {
+        if (!response.ok) {
+          var apiMsg = (data && data.error && data.error.message)
+            ? data.error.message
+            : ("HTTP Status " + response.status);
+          throw new Error(apiMsg);
+        }
+        var reply =
+          data &&
+          data.candidates &&
+          data.candidates[0] &&
+          data.candidates[0].content &&
+          data.candidates[0].content.parts &&
+          data.candidates[0].content.parts[0] &&
+          data.candidates[0].content.parts[0].text;
+
+        if (!reply) {
+          throw new Error("API se khali jawab aaya.");
+        }
+        return reply;
+      });
+    });
+  }
+
+  function handleSend() {
+    var raw = inpEl.value || "";
+    var query = raw.replace(/^\s+|\s+$/g, "");
+    if (!query) return;
+
+    appendMessage(query, "user", true);
+    inpEl.value = "";
+
+    var lower = query.toLowerCase();
+    if (lower.indexOf("image:") === 0 || lower.indexOf("photo:") === 0) {
+      var colonIndex = query.indexOf(":");
+      var artText = query.slice(colonIndex + 1).replace(/^\s+|\s+$/g, "") || "AYUSH AI ART";
+      createArtCard(artText);
+      return;
+    }
+
+    var statusBox = appendMessage("Soch raha hoon...", "bot", true);
+
+    if (!apiKey) {
+      statusBox.innerText = "Pehle upar ⚙️ API Key dabakar apni Gemini API Key paste karo!";
+      return;
+    }
+
+    fetchGeminiReply(query)
+      .then(function(answer) {
+        statusBox.innerText = answer;
+        speakReply(answer);
+      })
+      .catch(function(err) {
+        statusBox.innerText = "Error: " + (err && err.message ? err.message : "Network ya API error");
+      });
+  }
+
+  apiKeyBtn.addEventListener("click", handleSetKey);
+  sendBtn.addEventListener("click", handleSend);
+  micBtn.addEventListener("click", handleVoice);
+  inpEl.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      handleSend();
+    }
+  });
+})();
 </script>
 </body>
 </html>
