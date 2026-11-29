@@ -2,51 +2,71 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>AYUSH AI | Created by Ayush Pandey</title>
+<title>AYUSH AI | Voice & Live AI</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
-body{background:#070b14;color:#fff;display:flex;flex-direction:column;height:100vh}
-.top{background:#0f172a;border-bottom:1px solid #38bdf8;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
-.top h1{font-size:18px;color:#38bdf8}
-.top span{font-size:10px;background:rgba(251,191,36,.2);color:#fbbf24;padding:3px 8px;border-radius:10px;font-weight:700}
-#chat{flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:80%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.4}
-.bot{background:#1e293b;border:1px solid #334155;align-self:flex-start;border-bottom-left-radius:2px}
-.user{background:#0284c7;color:#fff;align-self:flex-end;border-bottom-right-radius:2px}
-.bar{background:#0f172a;padding:10px;display:flex;gap:8px;border-top:1px solid #1e293b}
-input{flex:1;background:#1e293b;border:1px solid #334155;color:#fff;padding:11px 14px;border-radius:22px;outline:none;font-size:14px}
-button{background:#38bdf8;color:#070b14;border:none;padding:0 18px;border-radius:22px;font-weight:900;font-size:14px}
+body{background:#070b14;color:#fff;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+.top{background:#0f172a;border-bottom:1px solid #38bdf8;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+.top h1{font-size:17px;color:#38bdf8}
+.kbtn{background:#1e293b;color:#fbbf24;border:1px solid #fbbf24;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:700}
+#chat{flex:1;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:82%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.4}
+.bot{background:#1e293b;border:1px solid #334155;align-self:flex-start}
+.user{background:#0284c7;color:#fff;align-self:flex-end}
+.bar{background:#0f172a;padding:8px;display:flex;gap:6px;border-top:1px solid #1e293b;align-items:center}
+input{flex:1;background:#1e293b;border:1px solid #334155;color:#fff;padding:10px 12px;border-radius:20px;outline:none;font-size:14px}
+.mic{background:#ef4444;color:#fff;border:none;width:40px;height:40px;border-radius:50%;font-size:18px}
+.snd{background:#38bdf8;color:#070b14;border:none;padding:10px 16px;border-radius:20px;font-weight:900;font-size:14px}
 </style>
 </head>
 <body>
 <div class="top">
 <h1>⚡ AYUSH AI</h1>
-<span>BY AYUSH PANDEY</span>
+<button class="kbtn" onclick="setKey()">⚙️ API Key</button>
 </div>
 <div id="chat">
-<div class="msg bot">Hello! Main <b>AYUSH AI</b> hoon. Mujhe <b>Ayush Pandey (Future IITian)</b> ne banaya hai. Mujhse kuch bhi pucho!</div>
+<div class="msg bot">Hello! Main <b>AYUSH AI</b> hoon, jise <b>Ayush Pandey</b> ne banaya hai. Niche type karo ya 🎤 mic dabakar bolo!</div>
 </div>
 <div class="bar">
-<input id="inp" placeholder="Ayush AI se kuch pucho...">
-<button onclick="send()">Send</button>
+<button class="mic" id="mbtn" onclick="listen()">🎤</button>
+<input id="inp" placeholder="Yahan likho ya bolo...">
+<button class="snd" onclick="send()">Send</button>
 </div>
 <script>
-const chat=document.getElementById("chat"),inp=document.getElementById("inp");
-inp.addEventListener("keypress",e=>{if(e.key==="Enter")send()});
-function add(txt,cls){let d=document.createElement("div");d.className="msg "+cls;d.innerHTML=txt;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
-function send(){
+const chat=document.getElementById("chat"),inp=document.getElementById("inp"),mbtn=document.getElementById("mbtn");
+let apiKey=localStorage.getItem("ayush_gemini_key")||"";
+function setKey(){let k=prompt("Apni Google Gemini API Key yahan paste karo:",apiKey);if(k!==null){apiKey=k.trim();localStorage.setItem("ayush_gemini_key",apiKey);alert("API Key Save ho gayi!")}}
+function speak(t){if('speechSynthesis' in window){window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t.replace(/<[^>]*>/g,''));u.lang="hi-IN";window.speechSynthesis.speak(u)}}
+function listen(){
+let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){alert("Is browser mein mic support nahi hai");return}
+let r=new SR();r.lang="hi-IN";mbtn.style.background="#22c55e";
+r.onresult=e=>{inp.value=e.results.item(0).item(0).transcript;mbtn.style.background="#ef4444";send()};
+r.onerror=()=>{mbtn.style.background="#ef4444"};r.start();
+}
+function add(txt,cls){let d=document.createElement("div");d.className="msg "+cls;d.innerHTML=txt;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+async function send(){
 let q=inp.value.trim();if(!q)return;
 add(q,"user");inp.value="";
-setTimeout(()=>{add(reply(q.toLowerCase()),"bot")},400);
+let box=add("Soch raha hoon...","bot");
+if(apiKey){
+try{
+let res=await fetch("https://googleapis.com"+apiKey,{
+method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({contents:[{parts:[{text:"Tumhara naam AYUSH AI hai aur tumhe Ayush Pandey (Future IITian) ne banaya hai. Chhota aur smart jawab do: "+q}]}]})
+});
+let data=await res.json();
+let ans=data.candidates.at(0).content.parts.at(0).text;
+box.innerHTML=ans;speak(ans);return;
+}catch(e){box.innerHTML="API Key galat hai ya network error! ⚙️ Key check karo.";return}
 }
-function reply(q){
-if(q.includes("kisne")||q.includes("creator")||q.includes("owner")||q.includes("banaya"))return"Mujhe <b>Ayush Pandey (Ayush Bhai)</b> ne code karke banaya hai! Woh ek Future IITian aur Game Developer hain.";
-if(q.includes("hello")||q.includes("hi")||q.includes("namaste"))return"Hello bhai! Kaise ho? Batao main tumhari kya madad kar sakta hoon?";
-if(q.includes("iit"))return"IIT crack karne ke liye roz consistency ke saath Maths, Physics aur Chemistry padhna zaroori hai. Ayush bhai zaroor IIT jayenge!";
-if(q.includes("game"))return"Ayush bhai ka banaya hua game khelne ke liye <b>ayushbhai-games.github.io</b> visit karo!";
-if(q.includes("time")||q.includes("samay"))return"Abhi ka time hai: <b>"+new Date().toLocaleTimeString()+"</b>";
-if(/^[0-9+\-*/().\s]+$/.test(q)){try{return"Iska jawab hai: <b>"+eval(q)+"</b>"}catch(e){}}
-return"Yeh bahut interesting sawal hai! Main abhi Ayush Pandey ke dwara upgrade kiya ja raha hoon. Mujhse mere creator, IIT, time ya maths calculation (jaise 25*4) puch sakte ho!";
+let ans=localReply(q.toLowerCase());box.innerHTML=ans;speak(ans);
+}
+function localReply(q){
+if(q.includes("kisne")||q.includes("banaya")||q.includes("owner"))return"Mujhe Ayush Pandey (Ayush Bhai) ne banaya hai! Asli AI dimag jodne ke liye upar ⚙️ API Key button dabao.";
+if(q.includes("hello")||q.includes("hi")||q.includes("namaste"))return"Hello bhai! Kaise ho? Batao kya madad karun?";
+if(/^[0-9+\-*/().\s]+$/.test(q)){try{return"Jawab hai: "+eval(q)}catch(e){}}
+return"Main abhi offline mode mein hoon. Mujhe asli AI banane ke liye upar ⚙️ API Key mein Google AI Studio ki free key dalo!";
 }
 </script>
 </body>
