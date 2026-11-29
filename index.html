@@ -2,368 +2,206 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>AYUSH AI | Pro Voice & Live AI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>AYUSH AI | Created by Ayush Pandey</title>
 <style>
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: sans-serif;
-  }
-  body {
-    background: #070b14;
-    color: #ffffff;
-    display: flex;
-    flex-direction: column;
-    height: 100dvh;
-    width: 100%;
-    overflow: hidden;
-  }
-  .top {
-    background: linear-gradient(90deg, #0f172a, #1e293b);
-    border-bottom: 1px solid #38bdf8;
-    padding: 12px 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-  .top h1 {
-    font-size: 17px;
-    color: #38bdf8;
-    letter-spacing: 0.4px;
-  }
-  .kbtn {
-    background: #0f172a;
-    color: #fbbf24;
-    border: 1px solid #fbbf24;
-    padding: 6px 12px;
-    border-radius: 14px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-  #chat {
-    flex: 1;
-    padding: 12px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    min-height: 0;
-  }
-  .msg {
-    max-width: 85%;
-    padding: 11px 14px;
-    border-radius: 16px;
-    font-size: 14px;
-    line-height: 1.45;
-    white-space: pre-wrap;
-    word-wrap: break-word;
-  }
-  .bot {
-    background: #1e293b;
-    border: 1px solid #334155;
-    align-self: flex-start;
-    border-bottom-left-radius: 4px;
-  }
-  .user {
-    background: linear-gradient(135deg, #0284c7, #2563eb);
-    color: #ffffff;
-    align-self: flex-end;
-    border-bottom-right-radius: 4px;
-  }
-  .msg canvas {
-    width: 100%;
-    max-width: 260px;
-    border-radius: 12px;
-    margin-top: 8px;
-    display: block;
-    border: 1px solid #38bdf8;
-  }
-  .bar {
-    background: #0f172a;
-    padding: 8px 10px;
-    display: flex;
-    gap: 8px;
-    border-top: 1px solid #1e293b;
-    align-items: center;
-    width: 100%;
-  }
-  .mic {
-    background: #ef4444;
-    color: #ffffff;
-    border: none;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    font-size: 18px;
-    flex-shrink: 0;
-    cursor: pointer;
-  }
-  #inp {
-    flex: 1;
-    min-width: 0;
-    background: #1e293b;
-    border: 1px solid #334155;
-    color: #ffffff;
-    padding: 11px 14px;
-    border-radius: 22px;
-    outline: none;
-    font-size: 14px;
-  }
-  .snd {
-    background: #38bdf8;
-    color: #070b14;
-    border: none;
-    padding: 11px 16px;
-    border-radius: 22px;
-    font-weight: 900;
-    font-size: 14px;
-    flex-shrink: 0;
-    cursor: pointer;
-  }
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
+body{background:#070b14;color:#fff;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+.top{background:#0f172a;border-bottom:1px solid #38bdf8;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.top h1{font-size:17px;color:#38bdf8;letter-spacing:.5px}
+.top p{font-size:10px;color:#94a3b8}
+.kbtn{background:#1e293b;color:#fbbf24;border:1px solid #fbbf24;padding:6px 12px;border-radius:14px;font-size:11px;font-weight:700;cursor:pointer}
+#chat{flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:84%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word;position:relative}
+.bot{background:#1e293b;border:1px solid #334155;align-self:flex-start;border-bottom-left-radius:4px}
+.user{background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.spk{display:inline-block;margin-top:6px;background:#0f172a;border:1px solid #38bdf8;color:#38bdf8;padding:3px 9px;border-radius:10px;font-size:11px;cursor:pointer}
+.gen-img{width:100%;max-width:260px;border-radius:12px;margin-top:6px;border:1px solid #38bdf8;display:block}
+.dots{display:inline-flex;gap:5px;padding:4px 2px;align-items:center}
+.dots span{width:7px;height:7px;background:#38bdf8;border-radius:50%;animation:bounce 1.2s infinite ease-in-out}
+.dots span:nth-child(2){animation-delay:.2s}
+.dots span:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-6px);opacity:1}}
+.bar{background:#0f172a;padding:9px;display:flex;gap:7px;border-top:1px solid #1e293b;align-items:center}
+input{flex:1;background:#1e293b;border:1px solid #334155;color:#fff;padding:11px 14px;border-radius:22px;outline:none;font-size:14px}
+input:focus{border-color:#38bdf8}
+.ibtn{background:#8b5cf6;color:#fff;border:none;width:40px;height:40px;border-radius:50%;font-size:17px;cursor:pointer;flex-shrink:0}
+.snd{background:#38bdf8;color:#070b14;border:none;padding:11px 18px;border-radius:22px;font-weight:900;font-size:14px;cursor:pointer;flex-shrink:0}
 </style>
 </head>
 <body>
-
 <div class="top">
-  <h1>⚡ AYUSH AI PRO</h1>
-  <button type="button" class="kbtn" id="btnKey">⚙️ API Key</button>
+  <div>
+    <h1>⚡ AYUSH AI</h1>
+    <p>By Ayush Pandey • Future IITian</p>
+  </div>
+  <button class="kbtn" id="keyBtn">⚙️ API Key</button>
 </div>
 
 <div id="chat">
-  <div class="msg bot">Hello! Main <b>AYUSH AI PRO</b> hoon (by <b>Ayush Pandey</b>).<br>• Kuch bhi pucho ya 🎤 bolo<br>• Art banane ke liye likho: <b>image: flying robot</b></div>
+  <div class="msg bot">Namaste! Main <b>AYUSH AI</b> hoon. Mujhe <b>Ayush Pandey (Future IITian & Developer)</b> ne banaya hai.<br><br>Mujhse kuch bhi pucho ya 🎨 dabakar koi bhi photo banao!</div>
 </div>
 
 <div class="bar">
-  <button type="button" class="mic" id="btnMic">🎤</button>
-  <input type="text" id="inp" placeholder="Sawal pucho ya 'image: ...' likho">
-  <button type="button" class="snd" id="btnSend">Send</button>
+  <button class="ibtn" id="imgBtn" title="Generate Image">🎨</button>
+  <input id="inp" placeholder="Sawal pucho ya photo likho..." autocomplete="off">
+  <button class="snd" id="sendBtn">Send</button>
 </div>
 
 <script>
-(function () {
-  var chatBox = document.getElementById("chat");
-  var inputBox = document.getElementById("inp");
-  var sendButton = document.getElementById("btnSend");
-  var micButton = document.getElementById("btnMic");
-  var keyButton = document.getElementById("btnKey");
+const chat = document.getElementById("chat");
+const inp = document.getElementById("inp");
+const sendBtn = document.getElementById("sendBtn");
+const keyBtn = document.getElementById("keyBtn");
+const imgBtn = document.getElementById("imgBtn");
 
-  var savedApiKey = "";
+let apiKey = localStorage.getItem("ayush_gemini_key") || "";
+
+keyBtn.addEventListener("click", function() {
+  let k = prompt("Apni Google Gemini API Key yahan paste karo:", apiKey);
+  if (k !== null) {
+    apiKey = k.trim();
+    localStorage.setItem("ayush_gemini_key", apiKey);
+    alert("API Key successfully save ho gayi!");
+  }
+});
+
+imgBtn.addEventListener("click", function() {
+  let p = prompt("Kaisi photo banani hai? (English mein likho, jaise: flying futuristic robot):");
+  if (p && p.trim()) {
+    inp.value = "image: " + p.trim();
+    handleSend();
+  }
+});
+
+function speak(text) {
   try {
-    savedApiKey = (localStorage.getItem("ayush_gemini_key") || "").replace(/\s+/g, "");
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      let clean = text.replace(/[*#_`<>]/g, "").trim();
+      let u = new SpeechSynthesisUtterance(clean);
+      u.lang = "hi-IN";
+      u.rate = 1.0;
+      window.speechSynthesis.speak(u);
+    }
   } catch (e) {}
+}
 
-  function addBubble(content, roleClass, plainTextOnly) {
-    var el = document.createElement("div");
-    el.className = "msg " + roleClass;
-    if (plainTextOnly) {
-      el.innerText = content;
-    } else {
-      el.innerHTML = content;
-    }
-    chatBox.appendChild(el);
-    chatBox.scrollTop = chatBox.scrollHeight;
-    return el;
-  }
+function addUserMsg(text) {
+  let d = document.createElement("div");
+  d.className = "msg user";
+  d.innerText = text;
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+}
 
-  function saveApiKey() {
-    var userInputKey = prompt("Apni Google Gemini API Key paste karo:", savedApiKey);
-    if (userInputKey !== null) {
-      savedApiKey = userInputKey.replace(/\s+/g, "");
-      try {
-        localStorage.setItem("ayush_gemini_key", savedApiKey);
-      } catch (e) {}
-      alert(savedApiKey ? "API Key save ho gayi!" : "API Key khali hai.");
-    }
-  }
+function addTyping() {
+  let d = document.createElement("div");
+  d.className = "msg bot";
+  d.innerHTML = '<div class="dots"><span></span><span></span><span></span></div>';
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+  return d;
+}
 
-  function speakText(spokenMsg) {
-    try {
-      if ("speechSynthesis" in window && spokenMsg) {
-        window.speechSynthesis.cancel();
-        var clean = spokenMsg.replace(/[*#_`]/g, "");
-        var utterance = new SpeechSynthesisUtterance(clean);
-        utterance.lang = "hi-IN";
-        window.speechSynthesis.speak(utterance);
-      }
-    } catch (e) {}
-  }
+function setBotReply(box, text) {
+  box.innerHTML = "";
+  let span = document.createElement("div");
+  span.innerText = text;
+  box.appendChild(span);
 
-  function startListening() {
-    var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec) {
-      alert("Keyboard wala mic use karo!");
-      return;
-    }
-    var rec = new SpeechRec();
-    rec.lang = "hi-IN";
-    micButton.style.background = "#22c55e";
+  let btn = document.createElement("button");
+  btn.className = "spk";
+  btn.innerText = "🔊 Suno";
+  btn.onclick = function() { speak(text); };
+  box.appendChild(btn);
 
-    rec.onresult = function (e) {
-      micButton.style.background = "#ef4444";
-      var heard = "";
-      if (e.results && e.results[0] && e.results[0][0]) {
-        heard = e.results[0][0].transcript || "";
-      }
-      if (heard.trim()) {
-        inputBox.value = heard.trim();
-        sendMessage();
-      }
+  chat.scrollTop = chat.scrollHeight;
+  speak(text);
+}
+
+async function handleSend() {
+  let q = inp.value.trim();
+  if (!q) return;
+
+  addUserMsg(q);
+  inp.value = "";
+
+  // Check if user wants Image Generation
+  let lower = q.toLowerCase();
+  if (lower.startsWith("image:") || lower.startsWith("photo:") || lower.startsWith("draw:")) {
+    let promptText = q.split(":").slice(1).join(":").trim() || "futuristic sci-fi city";
+    let box = addTyping();
+    let imgUrl = "https://pollinations.ai" + encodeURIComponent(promptText) + "?width=512&height=512&nologo=true&seed=" + Math.floor(Math.random() * 99999);
+    let img = new Image();
+    img.className = "gen-img";
+    img.onload = function() {
+      box.innerHTML = "<b>🎨 Yeh rahi tumhari photo:</b>";
+      box.appendChild(img);
+      chat.scrollTop = chat.scrollHeight;
+      speak("Yeh rahi tumhari photo");
     };
-
-    rec.onerror = function () {
-      micButton.style.background = "#ef4444";
+    img.onerror = function() {
+      setBotReply(box, "Photo load hone mein network error aaya, dobara try karo!");
     };
-
-    rec.onend = function () {
-      micButton.style.background = "#ef4444";
-    };
-
-    rec.start();
+    img.src = imgUrl;
+    return;
   }
 
-  function drawArtCard(artPrompt) {
-    var cardBubble = addBubble("Ye raha tumhara AI Art: <b>" + artPrompt + "</b>", "bot", false);
-    var cv = document.createElement("canvas");
-    cv.width = 300;
-    cv.height = 300;
-    var ctx = cv.getContext("2d");
-
-    var grad = ctx.createLinearGradient(0, 0, 300, 300);
-    grad.addColorStop(0, "#0f172a");
-    grad.addColorStop(0.5, "#0284c7");
-    grad.addColorStop(1, "#7c3aed");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 300, 300);
-
-    for (var i = 0; i < 35; i++) {
-      ctx.fillStyle = "rgba(255,255,255," + (Math.random() * 0.5 + 0.1) + ")";
-      ctx.beginPath();
-      ctx.arc(
-        Math.random() * 300,
-        Math.random() * 300,
-        Math.random() * 18 + 2,
-        0,
-        Math.PI * 2
-      );
-      ctx.fill();
-    }
-
-    ctx.strokeStyle = "#38bdf8";
-    ctx.lineWidth = 3;
-    ctx.strokeRect(12, 12, 276, 276);
-
-    ctx.fillStyle = "#fbbf24";
-    ctx.font = "bold 14px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText("AYUSH AI ART STUDIO", 150, 42);
-
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 20px sans-serif";
-    ctx.fillText(artPrompt.toUpperCase().slice(0, 22), 150, 155);
-
-    ctx.fillStyle = "#cbd5e1";
-    ctx.font = "12px sans-serif";
-    ctx.fillText("Created by Ayush Pandey", 150, 272);
-
-    cardBubble.appendChild(cv);
-    chatBox.scrollTop = chatBox.scrollHeight;
+  // Check API Key
+  if (!apiKey) {
+    let box = addTyping();
+    setTimeout(function() {
+      if (lower.includes("kisne") || lower.includes("banaya") || lower.includes("creator") || lower.includes("owner")) {
+        setBotReply(box, "Mujhe Ayush Pandey (Ayush Bhai) ne banaya hai! Woh ek Future IITian aur Game Developer hain. Poora AI dimag chalu karne ke liye upar ⚙️ API Key dalo.");
+      } else {
+        setBotReply(box, "Main abhi offline mode mein hoon. Mujhe asli AI banane ke liye upar ⚙️ API Key button dabakar apni Gemini Key dalo!");
+      }
+    }, 600);
+    return;
   }
 
-  function requestGemini(modelName, questionText) {
-    var keyNow = (savedApiKey || "").replace(/\s+/g, "");
-    var apiUrl =
-      "https://generativelanguage.googleapis.com/v1beta/models/" +
-      modelName +
-      ":generateContent?key=" +
-      keyNow;
+  // Live Gemini AI Call
+  let box = addTyping();
+  try {
+    let endpoint = "https://googleapis.com" + encodeURIComponent(apiKey);
+    let systemInstruction = "Tumhara naam AYUSH AI hai. Tumhe Ayush Pandey (Ayush Bhai, jo Class 9th ke student hain aur Future IITian hain) ne code karke banaya hai. Agar koi puche tumhe kisne banaya, toh garv se Ayush Pandey ka naam lo. Hinglish ya Hindi mein chhota, smart aur friendly jawab do. User ka sawal: ";
 
-    var finalPrompt =
-      "Tumhara naam AYUSH AI hai aur tumhe Ayush Pandey ne banaya hai. Hindi ya Hinglish mein chhota aur smart jawab do: " +
-      questionText;
-
-    return fetch(apiUrl, {
+    let response = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        contents: [
-          {
-            parts: [{ text: finalPrompt }]
-          }
-        ]
+        contents: [{
+          parts: [{ text: systemInstruction + q }]
+        }]
       })
-    }).then(function (res) {
-      return res.json().then(function (data) {
-        if (!res.ok || (data && data.error)) {
-          var errMsg =
-            data && data.error && data.error.message
-              ? data.error.message
-              : "HTTP " + res.status;
-          throw new Error(errMsg);
-        }
-        var answer =
-          data &&
-          data.candidates &&
-          data.candidates[0] &&
-          data.candidates[0].content &&
-          data.candidates[0].content.parts &&
-          data.candidates[0].content.parts[0] &&
-          data.candidates[0].content.parts[0].text;
-
-        if (!answer) {
-          throw new Error("Koi jawab nahi mila.");
-        }
-        return answer;
-      });
     });
-  }
 
-  function sendMessage() {
-    var text = (inputBox.value || "").trim();
-    if (!text) return;
+    let data = await response.json();
 
-    addBubble(text, "user", true);
-    inputBox.value = "";
-
-    var lowerText = text.toLowerCase();
-    if (lowerText.indexOf("image:") === 0 || lowerText.indexOf("photo:") === 0) {
-      var colonPos = text.indexOf(":");
-      var artTopic = text.slice(colonPos + 1).trim() || "Ayush AI Art";
-      drawArtCard(artTopic);
+    if (data.error) {
+      setBotReply(box, "Google API Error: " + data.error.message);
       return;
     }
 
-    var replyBubble = addBubble("Soch raha hoon...", "bot", true);
-
-    if (!savedApiKey) {
-      replyBubble.innerText = "Pehle upar ⚙️ API Key dabakar apni Gemini API Key dalo!";
-      return;
+    if (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0]) {
+      let answer = data.candidates[0].content.parts[0].text;
+      setBotReply(box, answer);
+    } else {
+      setBotReply(box, "AI se koi jawab nahi aaya, ek baar phir pucho!");
     }
-
-    requestGemini("gemini-3.8-flash", text)
-      .then(function (ans) {
-        replyBubble.innerText = ans;
-        speakText(ans);
-      })
-      .catch(function (err) {
-        replyBubble.innerText = "Error: " + (err && err.message ? err.message : "Network error");
-      });
+  } catch (err) {
+    setBotReply(box, "Network Error: Internet check karo (" + err.message + ")");
   }
+}
 
-  keyButton.addEventListener("click", saveApiKey);
-  sendButton.addEventListener("click", sendMessage);
-  micButton.addEventListener("click", startListening);
-  inputBox.addEventListener("keypress", function (e) {
-    if (e.key === "Enter") {
-      sendMessage();
-    }
-  });
-})();
+sendBtn.addEventListener("click", handleSend);
+inp.addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    handleSend();
+  }
+});
 </script>
-
 </body>
 </html>
